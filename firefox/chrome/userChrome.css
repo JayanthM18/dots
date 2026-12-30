@@ -1,0 +1,31 @@
+/* Compact window controls */
+.titlebar-buttonbox {
+  --titlebar-button-size: 15px !important;
+  --titlebar-button-spacing: 4px !important;
+  --titlebar-button-end-spacing: 9px !important;
+}
+
+.titlebar-button:is(.titlebar-close, .titlebar-min, .titlebar-max, .titlebar-restore) {
+  color: #26232b !important;
+}
+
+.titlebar-button:is(.titlebar-close, .titlebar-min, .titlebar-max, .titlebar-restore) > .toolbarbutton-icon {
+  border-radius: 50% !important;
+  background-size: 9px !important;
+}
+
+.titlebar-button.titlebar-close > .toolbarbutton-icon { background-color: #ff716b !important; }
+.titlebar-button.titlebar-min > .toolbarbutton-icon { background-color: #f5c65b !important; }
+.titlebar-button:is(.titlebar-max, .titlebar-restore) > .toolbarbutton-icon { background-color: #62ca87 !important; }
+
+.titlebar-button:is(.titlebar-close, .titlebar-min, .titlebar-max, .titlebar-restore):hover > .toolbarbutton-icon {
+  filter: brightness(1.13);
+}
+
+.titlebar-button:is(.titlebar-close, .titlebar-min, .titlebar-max, .titlebar-restore):active > .toolbarbutton-icon {
+  filter: brightness(0.86);
+}
+
+:root:-moz-window-inactive .titlebar-button:is(.titlebar-close, .titlebar-min, .titlebar-max, .titlebar-restore) > .toolbarbutton-icon {
+  background-color: #a29ea8 !important;
+}

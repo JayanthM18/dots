@@ -1,0 +1,34 @@
+/* GNOME desktop styling, December 2026 */
+windowcontrols button.close,
+windowcontrols button.minimize,
+windowcontrols button.maximize {
+  min-width: 19px;
+  min-height: 19px;
+  padding: 0;
+  margin: 0 1px;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 15px 15px;
+  box-shadow: none;
+  color: #26232b;
+}
+
+windowcontrols button.close { background: radial-gradient(circle closest-side, #ff716b 87%, transparent 100%) center / 15px 15px no-repeat; }
+windowcontrols button.close:hover { background: radial-gradient(circle closest-side, #ff8983 87%, transparent 100%) center / 15px 15px no-repeat; }
+windowcontrols button.close:active { background: radial-gradient(circle closest-side, #dc625d 87%, transparent 100%) center / 15px 15px no-repeat; }
+windowcontrols button.minimize { background: radial-gradient(circle closest-side, #f5c65b 87%, transparent 100%) center / 15px 15px no-repeat; }
+windowcontrols button.minimize:hover { background: radial-gradient(circle closest-side, #ffdb85 87%, transparent 100%) center / 15px 15px no-repeat; }
+windowcontrols button.minimize:active { background: radial-gradient(circle closest-side, #d5aa4d 87%, transparent 100%) center / 15px 15px no-repeat; }
+windowcontrols button.maximize { background: radial-gradient(circle closest-side, #62ca87 87%, transparent 100%) center / 15px 15px no-repeat; }
+windowcontrols button.maximize:hover { background: radial-gradient(circle closest-side, #7cdc9f 87%, transparent 100%) center / 15px 15px no-repeat; }
+windowcontrols button.maximize:active { background: radial-gradient(circle closest-side, #50ad72 87%, transparent 100%) center / 15px 15px no-repeat; }
+windowcontrols button.close:backdrop,
+windowcontrols button.minimize:backdrop,
+windowcontrols button.maximize:backdrop { background: radial-gradient(circle closest-side, #a29ea8 87%, transparent 100%) center / 15px 15px no-repeat; }
+
+windowcontrols button.close image,
+windowcontrols button.minimize image,
+windowcontrols button.maximize image { -gtk-icon-size: 10px; }
+/* End GNOME desktop styling */

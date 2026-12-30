@@ -1,0 +1,30 @@
+/* GNOME desktop styling, December 2026 */
+button.titlebutton.close,
+button.titlebutton.minimize,
+button.titlebutton.maximize {
+  min-width: 19px;
+  min-height: 19px;
+  padding: 0;
+  margin: 0 1px;
+  border: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 15px 15px;
+  box-shadow: none;
+  color: #26232b;
+}
+
+button.titlebutton.close { background: radial-gradient(circle closest-side, #ff716b 87%, transparent 100%) center / 15px 15px no-repeat; }
+button.titlebutton.close:hover { background: radial-gradient(circle closest-side, #ff8983 87%, transparent 100%) center / 15px 15px no-repeat; }
+button.titlebutton.close:active { background: radial-gradient(circle closest-side, #dc625d 87%, transparent 100%) center / 15px 15px no-repeat; }
+button.titlebutton.minimize { background: radial-gradient(circle closest-side, #f5c65b 87%, transparent 100%) center / 15px 15px no-repeat; }
+button.titlebutton.minimize:hover { background: radial-gradient(circle closest-side, #ffdb85 87%, transparent 100%) center / 15px 15px no-repeat; }
+button.titlebutton.minimize:active { background: radial-gradient(circle closest-side, #d5aa4d 87%, transparent 100%) center / 15px 15px no-repeat; }
+button.titlebutton.maximize { background: radial-gradient(circle closest-side, #62ca87 87%, transparent 100%) center / 15px 15px no-repeat; }
+button.titlebutton.maximize:hover { background: radial-gradient(circle closest-side, #7cdc9f 87%, transparent 100%) center / 15px 15px no-repeat; }
+button.titlebutton.maximize:active { background: radial-gradient(circle closest-side, #50ad72 87%, transparent 100%) center / 15px 15px no-repeat; }
+button.titlebutton.close:backdrop,
+button.titlebutton.minimize:backdrop,
+button.titlebutton.maximize:backdrop { background: radial-gradient(circle closest-side, #a29ea8 87%, transparent 100%) center / 15px 15px no-repeat; }
+/* End GNOME desktop styling */

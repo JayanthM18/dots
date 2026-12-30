@@ -1,0 +1,166 @@
+/* GNOME 51 Quick Settings. Other shell surfaces use their default styles. */
+.popup-menu .quick-settings.popup-menu-content {
+  padding: 14px;
+  border: 1px solid #3a3c43;
+  border-radius: 27px;
+  background-color: rgba(32, 35, 43, 0.76);
+  color: #f3f6fc;
+}
+
+.popup-menu .quick-settings .quick-settings-system-item > StBoxLayout > .icon-button {
+  background-color: transparent !important;
+  background-image: url("action-circle.png");
+  background-size: 36px 36px;
+  background-repeat: no-repeat;
+  box-shadow: none !important;
+}
+
+.popup-menu .quick-settings .quick-settings-system-item > StBoxLayout > .icon-button:hover {
+  background-image: url("action-circle-hover.png");
+}
+
+.popup-menu .quick-settings .quick-settings-system-item > StBoxLayout > .icon-button:active {
+  background-image: url("action-circle-active.png");
+}
+
+.popup-menu .quick-settings .quick-settings-system-item > StBoxLayout > .icon-button:focus {
+  background-image: url("action-circle-focus.png");
+}
+
+.popup-menu .quick-settings .quick-settings-grid {
+  spacing-rows: 9px;
+  spacing-columns: 9px;
+}
+
+.popup-menu .quick-settings .quick-toggle,
+.popup-menu .quick-settings .quick-toggle-has-menu {
+  min-width: 188px;
+  max-width: 188px;
+  min-height: 49px;
+  border-radius: 16px;
+}
+
+.popup-menu .quick-settings .quick-toggle.button,
+.popup-menu .quick-settings .quick-toggle-menu-button.icon-button {
+  background-color: #373f50 !important;
+  color: #f3f6fc;
+}
+
+.popup-menu .quick-settings .quick-toggle.button:hover,
+.popup-menu .quick-settings .quick-toggle-menu-button.icon-button:hover {
+  background-color: #445069 !important;
+}
+
+.popup-menu .quick-settings .quick-toggle.button:checked,
+.popup-menu .quick-settings .quick-toggle-menu-button.icon-button:checked {
+  background-color: #28476e !important;
+  color: #f3f7ff;
+}
+
+.popup-menu .quick-settings .quick-toggle.button:checked:hover,
+.popup-menu .quick-settings .quick-toggle-menu-button.icon-button:checked:hover {
+  background-color: #315987 !important;
+}
+
+.popup-menu .quick-settings .quick-toggle.button:focus,
+.popup-menu .quick-settings .quick-toggle-menu-button.icon-button:focus {
+  box-shadow: inset 0 0 0 2px #a6cbff !important;
+}
+
+.popup-menu .quick-settings .quick-toggle-has-menu .quick-toggle {
+  min-width: auto;
+  max-width: auto;
+}
+
+.popup-menu .quick-settings .quick-toggle-has-menu .quick-toggle:ltr {
+  border-radius: 16px 0 0 16px;
+}
+
+.popup-menu .quick-settings .quick-toggle-has-menu .quick-toggle:rtl {
+  border-radius: 0 16px 16px 0;
+}
+
+.popup-menu .quick-settings .quick-toggle-has-menu .quick-toggle:last-child {
+  border-radius: 16px;
+}
+
+.popup-menu .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:ltr {
+  border-radius: 0 16px 16px 0;
+}
+
+.popup-menu .quick-settings .quick-toggle-has-menu .quick-toggle-menu-button:rtl {
+  border-radius: 16px 0 0 16px;
+}
+
+.popup-menu .quick-settings .quick-toggle-has-menu .quick-toggle-separator {
+  background-color: rgba(226, 236, 255, 0.16);
+}
+
+.popup-menu .quick-settings .quick-toggle .quick-toggle-icon {
+  padding: 5px;
+  icon-size: 15px;
+  color: #f3f6fc;
+  background-color: transparent;
+  background-image: url("status-circle.png");
+  background-size: 25px 25px;
+  background-repeat: no-repeat;
+}
+
+.popup-menu .quick-settings .quick-toggle:checked .quick-toggle-icon {
+  color: #ffffff;
+  background-image: url("status-circle-active.png");
+}
+
+.popup-menu .quick-settings .quick-toggle .quick-toggle-subtitle {
+  color: #c4d2e6;
+}
+
+.popup-menu .quick-settings .quick-slider {
+  padding: 4px 7px;
+  border-radius: 15px;
+  background-color: #373f50 !important;
+}
+
+.popup-menu .quick-settings .quick-slider .slider {
+  -barlevel-height: 7px;
+  -barlevel-background-color: #535d73;
+  -barlevel-active-background-color: #c9defb;
+  -slider-handle-radius: 6px;
+  color: #edf5ff;
+}
+
+.quick-toggle-menu.popup-menu-content {
+  border-radius: 20px;
+}
+
+.quick-toggle-menu .header .icon.active {
+  background-color: #1762bb;
+  color: #ffffff;
+}
+
+/* Coordinated backgrounds for the calendar and Quick Settings submenus. */
+.popup-menu .datemenu-popover.popup-menu-content,
+.quick-toggle-menu.popup-menu-content {
+  background-color: rgba(32, 35, 43, 0.76);
+  border: 1px solid #3a3c43;
+}
+
+
+/* A dark tint over the compositor's wallpaper-only blur. */
+.popup-menu .quick-settings.popup-menu-content,
+.popup-menu .datemenu-popover.popup-menu-content,
+.quick-toggle-menu.popup-menu-content {
+  box-shadow: none !important;
+}
+
+/* Use the same tint as the calendar and Quick Settings over the live blur. */
+.message.notification-banner {
+  background-color: rgba(32, 35, 43, 0.76);
+  color: #f3f6fc;
+  border: 1px solid #3a3c43;
+  box-shadow: none !important;
+}
+
+.message.notification-banner:hover {
+  background-color: rgba(39, 43, 53, 0.82);
+}
