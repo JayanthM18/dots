@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 from textwrap import wrap
+from installer_apps import APPS
 
 SHARED = ("fish", "firefox")
 COMPONENT_DETAILS = {
@@ -98,7 +99,7 @@ def terminal_menu(flow):
             top = max(0, min(end, top + steps.get(key, 0)))
 
     def menu(screen, palette, title, items, *, cursor=0, checked=None, note="", can_go_back=False,
-             inspect_rows=()):
+             inspect_rows=(), allow_empty=False):
         multiple = checked is not None
         selected = set(checked or ())
         top = 0
@@ -168,7 +169,7 @@ def terminal_menu(flow):
                     continue
                 if not multiple:
                     return (cursor,)
-                if selected:
+                if selected or allow_empty:
                     return tuple(sorted(selected))
                 message = "Select at least one component."
 
@@ -201,16 +202,43 @@ def terminal_menu(flow):
         raise ValueError("The terminal menu could not start. Use a regular terminal or --non-interactive.") from error
 
 
+def choose_apps(menu, checked=(), *, allow_empty=False):
+    return menu("Choose apps", [(app.name, app.description) for app in APPS],
+                checked=checked, allow_empty=allow_empty, can_go_back=True,
+                note="Check the apps you want. Selected apps are listed before installation.")
+
+
+def choose_app_install(menu):
+    checked = ()
+    while True:
+        selected = choose_apps(menu, checked)
+        if selected is None or selected is BACK:
+            return selected
+        checked = selected
+        apps = tuple(APPS[index] for index in checked)
+        names = ", ".join(app.name for app in apps)
+        action = menu("Review apps", [
+            ("Download and install", "Install the checked apps. Native packages may prompt for sudo."),
+            ("Edit selection", "Return to the checklist."),
+        ], note=f"Selected apps: {names}", can_go_back=True)
+        if action is None:
+            return None
+        if action == (0,):
+            return apps
+
+
 def choose_install(menu, profiles, desktop, name=None, *, can_go_back=False):
     chosen_name = name or default_profile(desktop)
     pick_profile = name is None
     selections = {}
+    apps = ()
     options = tuple(profiles)
     profile_items = [(key, profile.description) for key, profile in profiles.items()]
     review_items = [
         ("Install", "Apply the selected components and save a backup of anything replaced."),
         ("Edit components", "Return to the checklist and adjust the current selection."),
         ("Change profile", "Return to the profile list and choose a different setup."),
+        ("Choose apps", "Select optional software using Space. Flatpak apps use the Flathub user remote."),
     ]
     while True:
         if pick_profile:
@@ -248,16 +276,24 @@ def choose_install(menu, profiles, desktop, name=None, *, can_go_back=False):
             selections[chosen_name] = chosen
             picked = tuple(components[i] for i in chosen)
             labels = ", ".join(items[i][0] for i in chosen)
-            summary = f"Profile: {chosen_name}\nComponents: {labels}"
-            action = menu("Review installation", review_items,
-                          note=summary, can_go_back=True)
-            if action is None:
-                return None
+            while True:
+                app_names = ", ".join(APPS[i].name for i in apps) or "None selected"
+                summary = f"Profile: {chosen_name}\nComponents: {labels}\nApps: {app_names}"
+                action = menu("Review installation", review_items, note=summary, can_go_back=True)
+                if action is None:
+                    return None
+                if action != (3,):
+                    break
+                picked_apps = choose_apps(menu, apps, allow_empty=True)
+                if picked_apps is None:
+                    return None
+                if picked_apps is not BACK:
+                    apps = picked_apps
             if action is BACK or action == (1,):
                 continue
             if action == (2,):
                 break
-            return chosen_name, picked
+            return chosen_name, picked, tuple(APPS[i] for i in apps)
 
 
 def select(profile, only, skip):

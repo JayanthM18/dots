@@ -20,12 +20,14 @@ import urllib.request
 import zipfile
 
 from installer_profiles import (
-    BACK, COMPONENT_DETAILS, choose_install, default_profile, desktop_available, discover, profile_files, select,
+    BACK, COMPONENT_DETAILS, choose_app_install, choose_install, default_profile, desktop_available, discover,
+    profile_files, select,
     terminal_menu,
 )
 from installer_backup import (
     Backup, choose_backup, fingerprint, installed_profile_names, list_backups, restore_backup,
 )
+from installer_apps import PACKAGE_MANAGERS, install_apps
 from installer_progress import InstallProgress
 
 ROOT = Path(__file__).resolve().parent
@@ -83,8 +85,7 @@ def install_dependencies(install, gnome, fish, report):
         missing["IBM Plex Mono"] = ("ttf-ibm-plex", "ibm-plex-mono-fonts", "fonts-ibm-plex")
     if not missing:
         return []
-    managers = (("pacman", "-S", "--needed"), ("dnf", "install"), ("apt-get", "install"))
-    for index, manager in enumerate(managers):
+    for index, manager in enumerate(PACKAGE_MANAGERS):
         if shutil.which(manager[0]):
             packages = list(dict.fromkeys(versions[index] for versions in missing.values()))
             command = ["sudo", *manager, *packages]
@@ -627,7 +628,7 @@ def gnome_major():
     return version.group(1)
 
 
-def install_profile(name, components, profile, install_deps):
+def install_profile(name, components, profile, install_deps, apps=()):
     gnome = name == "gnome" and "desktop" in components
     fish = "fish" in components
     home = Path.home()
@@ -651,6 +652,10 @@ def install_profile(name, components, profile, install_deps):
             if gnome:
                 progress.step("Preparing GNOME extensions")
                 installs = prepare_extensions(major, data, Path(staging), progress)
+
+            if apps:
+                progress.step("Installing selected apps")
+                install_apps(apps, progress)
 
             progress.step("Preparing backups")
             state.mkdir(parents=True, exist_ok=True)
@@ -708,6 +713,7 @@ def start_menu(menu, profiles, desktop, staging):
         ("Restore", "Review and undo a previous installation from its backup."),
         ("Status", "Check installed desktop profiles and shared components."),
         ("Update", "Apply the latest checkout to a profile and components you already use."),
+        ("Download apps", "Choose and install software from your distro or Flathub."),
     ]
     cursor = 0
     while True:
@@ -742,9 +748,12 @@ def start_menu(menu, profiles, desktop, staging):
                     break
                 highlighted = result[0]
             continue
-        else:
+        elif cursor == 3:
             choice = choose_update(menu, profiles, desktop, staging)
             operation = "update"
+        else:
+            choice = choose_app_install(menu)
+            operation = "apps"
         if choice is not BACK:
             return (operation, choice) if choice is not None else None
 
@@ -831,13 +840,24 @@ def main():
             if operation == "update":
                 apply_update(selected, profiles[selected.name])
                 return
-            name, components = selected
+            if operation == "apps":
+                progress = InstallProgress(None)
+                progress.step("Installing selected apps")
+                try:
+                    install_apps(selected, progress)
+                except (OSError, ValueError, subprocess.CalledProcessError, KeyboardInterrupt):
+                    progress.finish(completed=False)
+                    raise
+                progress.finish()
+                return
+            name, components, apps = selected
     else:
         components = select(profiles[name], args.only, args.skip)
+        apps = ()
     profile = profiles[name]
     if "desktop" in components and not desktop_available(profile, desktop):
         parser.error(f"Run the desktop component of {name} in one of these sessions: {', '.join(profile.sessions)}.")
-    install_profile(name, components, profile, args.install_deps)
+    install_profile(name, components, profile, args.install_deps, apps)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ My macOS-inspired GNOME desktop on CachyOS. It has dark glass menus, a dock that
 
 ## Screenshots
 
-![Midnight GNOME setup CLI with Install, Restore, Status, and Update in the main menu](docs/screenshots/setup-cli.png)
+![Midnight GNOME setup CLI with Install, Restore, Status, Update, and Download apps in the main menu](docs/screenshots/setup-cli.png)
 
 ## Setup
 
@@ -19,9 +19,22 @@ After cloning, open a terminal and run this from the repo root. The installer ne
 /usr/bin/python3 setup.py --install-deps
 ```
 
-Choose **Install**, **Restore**, **Status**, or **Update** on the first screen. Use **↑ / ↓** to move and **Enter** to confirm. On the component screen, **Space** toggles the highlighted item. All available components start checked. Review your choices before applying them. Press **B** or **←** to go back one screen and **Esc** or **q** to cancel. The keyboard menu uses Python’s standard `curses` module.
+Choose **Install**, **Restore**, **Status**, **Update**, or **Download apps** on the first screen. Use **↑ / ↓** to move and **Enter** to confirm. On the component screen, **Space** toggles the highlighted item. All available components start checked. Review your choices before applying them. Press **B** or **←** to go back one screen and **Esc** or **q** to cancel. The keyboard menu uses Python’s standard `curses` module.
 
 After you choose **Install**, the terminal shows each step as it starts. The summary lists what changed, what was reused or skipped, and where backups were saved. If a step fails, setup reports where it stopped and which earlier changes went through.
+
+## Download apps
+
+Choose **Download apps** from the main menu to install software on its own. Use **↑ / ↓** to move and **Space** to check the apps you want. Everything starts unchecked. Press **Enter** to review the list, then choose **Download and install** or go back to edit your selection.
+
+![Download apps checklist with several apps selected](docs/screenshots/download-apps.png)
+
+To install apps alongside a desktop profile, use **Choose apps** on the **Review installation** screen.
+
+- **Distro packages** cover Neovim, LibreOffice, ripgrep, and VLC through `pacman`, `apt-get`, or `dnf`.
+- **Flathub** provides VSCodium, Discord, Pika Backup, Bitwarden, and LocalSend as per-user installs.
+
+Setup installs Flatpak if needed and adds the user-level Flathub remote. Native packages may prompt for `sudo`. Apps stay installed after a dotfiles restore.
 
 The script installs compatible releases of [User Themes](https://extensions.gnome.org/extension/19/user-themes/), [Dash to Dock](https://extensions.gnome.org/extension/307/dash-to-dock/), [Blur my Shell](https://extensions.gnome.org/extension/3193/blur-my-shell/), and [Just Perfection](https://extensions.gnome.org/extension/3843/just-perfection/) from the GNOME extension catalog. It applies the appearance settings, sets Fish as the shell in Console, and assigns **Super+Q** if the shortcut is free. It backs up replaced files and previous settings under `~/.local/state/midnight-gnome/` or your XDG state directory.
 

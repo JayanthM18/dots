@@ -13,7 +13,8 @@ class InstallProgress:
         self.results = []
         self.color = sys.stdout.isatty() and os.environ.get("TERM") != "dumb" and "NO_COLOR" not in os.environ
         action = "Updating" if updating else "Installing"
-        self.log(self.style(f"{action} profile: {profile}", "1;36"))
+        title = f"{action} profile: {profile}" if profile is not None else "Installing apps"
+        self.log(self.style(title, "1;36"))
 
     def style(self, text, color):
         return f"\033[{color}m{text}\033[0m" if self.color else text
@@ -34,7 +35,8 @@ class InstallProgress:
 
     def finish(self, *, completed=True):
         action = "Update" if self.updating else "Installation"
-        self.log(f"\n{self.style(f'{action} summary: {self.profile}', '1;36')}")
+        title = f"{action} summary: {self.profile}" if self.profile is not None else "App installation summary"
+        self.log(f"\n{self.style(title, '1;36')}")
         if not completed:
             self.log(self.style(f"  Stopped at: {self.current}", "1;31"))
         colors = {"Installed": "32", "Applied": "32", "Unchanged": "36", "Skipped": "33", "Reused": "36"}
