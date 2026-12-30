@@ -37,6 +37,12 @@ APPS = (
         "bitwarden", flatpak_id="com.bitwarden.desktop"),
     App("LocalSend", "Send files between nearby devices over your local network. Installed from Flathub.",
         "localsend", flatpak_id="org.localsend.localsend_app"),
+    App("PDF Arranger", "Merge, split, and reorder PDF pages. Installed from Flathub.",
+        "pdfarranger", flatpak_id="com.github.jeromerobert.pdfarranger"),
+    App("Planify", "Organize tasks, projects, and recurring reminders. Installed from Flathub.",
+        "planify", flatpak_id="io.github.alainm23.planify"),
+    App("Extension Manager", "Browse, update, and manage GNOME Shell extensions. Installed from Flathub.",
+        "extension-manager", flatpak_id="com.mattjakeman.ExtensionManager"),
 )
 
 

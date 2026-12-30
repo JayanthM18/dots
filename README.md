@@ -27,12 +27,12 @@ After you choose **Install**, the terminal shows each step as it starts. The sum
 
 Choose **Download apps** from the main menu to install software on its own. Use **↑ / ↓** to move and **Space** to check the apps you want. Everything starts unchecked. Press **Enter** to review the list, then choose **Download and install** or go back to edit your selection.
 
-![Download apps checklist with several apps selected](docs/screenshots/download-apps.png)
+![Download apps checklist with PDF Arranger, Planify, and Extension Manager selected](docs/screenshots/download-apps.png)
 
 To install apps alongside a desktop profile, use **Choose apps** on the **Review installation** screen.
 
 - **Distro packages** cover Neovim, LibreOffice, ripgrep, and VLC through `pacman`, `apt-get`, or `dnf`.
-- **Flathub** provides VSCodium, Discord, Pika Backup, Bitwarden, and LocalSend as per-user installs.
+- **Flathub** provides VSCodium, Discord, Pika Backup, Bitwarden, LocalSend, PDF Arranger, Planify, and Extension Manager as per-user installs.
 
 Setup installs Flatpak if needed and adds the user-level Flathub remote. Native packages may prompt for `sudo`. Apps stay installed after a dotfiles restore.
 
