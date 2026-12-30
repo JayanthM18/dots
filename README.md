@@ -7,6 +7,10 @@ My macOS-inspired GNOME desktop on CachyOS. It has dark glass menus, a dock that
 - **Fish** — current directory, Git branch or detached commit, and a red prompt arrow when a command fails.
 - **Firefox** — circular window buttons matching GTK apps.
 
+## Screenshots
+
+![Midnight GNOME setup CLI with Install, Restore, Status, and Update in the main menu](docs/screenshots/setup-cli.png)
+
 ## Setup
 
 After cloning, open a terminal and run this from the repo root. The installer needs Python 3.10 or newer.
