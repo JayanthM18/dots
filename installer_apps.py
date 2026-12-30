@@ -43,6 +43,14 @@ APPS = (
         "planify", flatpak_id="io.github.alainm23.planify"),
     App("Extension Manager", "Browse, update, and manage GNOME Shell extensions. Installed from Flathub.",
         "extension-manager", flatpak_id="com.mattjakeman.ExtensionManager"),
+    App("GitHub CLI", "Manage pull requests, issues, and workflow runs from the terminal.",
+        "gh", package="gh", pacman_package="github-cli"),
+    App("fzf", "Find files, commands, and other entries with fuzzy search in the terminal.",
+        "fzf", package="fzf"),
+    App("jq", "Read, filter, and transform JSON from the command line.",
+        "jq", package="jq"),
+    App("Bruno", "Test APIs and keep request collections as project files. Installed from Flathub.",
+        "bruno", flatpak_id="com.usebruno.Bruno"),
 )
 
 
